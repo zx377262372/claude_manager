@@ -90,15 +90,9 @@ def _run_tray(host: str, port: int) -> None:
 
 @app.command()
 def start(
-    host: Annotated[
-        str, typer.Option("--host", help="Host to bind to")
-    ] = "127.0.0.1",
-    port: Annotated[
-        int, typer.Option("--port", help="Port to listen on")
-    ] = 8765,
-    no_tray: Annotated[
-        bool, typer.Option("--no-tray", help="Disable system tray icon")
-    ] = False,
+    host: Annotated[str, typer.Option("--host", help="Host to bind to")] = "127.0.0.1",
+    port: Annotated[int, typer.Option("--port", help="Port to listen on")] = 8765,
+    no_tray: Annotated[bool, typer.Option("--no-tray", help="Disable system tray icon")] = False,
     no_browser: Annotated[
         bool, typer.Option("--no-browser", help="Don't open browser automatically")
     ] = False,
@@ -121,9 +115,7 @@ def start(
 
     # Start tray in a separate thread
     if not no_tray:
-        tray_thread = threading.Thread(
-            target=_run_tray, args=(host, port), daemon=True
-        )
+        tray_thread = threading.Thread(target=_run_tray, args=(host, port), daemon=True)
         tray_thread.start()
 
     # Open browser

@@ -69,8 +69,6 @@ export default function DiscoveryModal({ discoveries, onImport, onDismiss, onSca
     }
   };
 
-  if (discoveries.length === 0) return null;
-
   return (
     <div style={backdropStyle}>
       <div style={modalStyle}>
@@ -80,7 +78,7 @@ export default function DiscoveryModal({ discoveries, onImport, onDismiss, onSca
               发现配置
             </h2>
             <p style={{ margin: '6px 0 0', color: 'var(--text-muted)', fontSize: 13 }}>
-              检测到 {discoveries.length} 个待导入配置
+              {discoveries.length > 0 ? `检测到 ${discoveries.length} 个待导入配置` : '输入目录路径扫描配置文件'}
             </p>
           </div>
           <button

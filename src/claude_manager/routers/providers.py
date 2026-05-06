@@ -41,9 +41,7 @@ def list_providers(db: Annotated[Session, Depends(get_db)]) -> list[ProviderResp
 
 
 @router.get("/{provider_id}", response_model=ProviderResponse)
-def get_provider(
-    provider_id: int, db: Annotated[Session, Depends(get_db)]
-) -> ProviderResponse:
+def get_provider(provider_id: int, db: Annotated[Session, Depends(get_db)]) -> ProviderResponse:
     """Get a single provider by ID."""
     provider = db.query(ProviderConfig).filter(ProviderConfig.id == provider_id).first()
     if not provider:
@@ -98,9 +96,7 @@ def update_provider(
     # Handle name uniqueness
     if "name" in update_data and update_data["name"] != provider.name:
         existing = (
-            db.query(ProviderConfig)
-            .filter(ProviderConfig.name == update_data["name"])
-            .first()
+            db.query(ProviderConfig).filter(ProviderConfig.name == update_data["name"]).first()
         )
         if existing:
             raise HTTPException(status_code=409, detail="Provider with this name already exists")
@@ -114,9 +110,7 @@ def update_provider(
 
 
 @router.delete("/{provider_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_provider(
-    provider_id: int, db: Annotated[Session, Depends(get_db)]
-) -> None:
+def delete_provider(provider_id: int, db: Annotated[Session, Depends(get_db)]) -> None:
     """Delete a provider configuration."""
     provider = db.query(ProviderConfig).filter(ProviderConfig.id == provider_id).first()
     if not provider:
@@ -126,9 +120,7 @@ def delete_provider(
 
 
 @router.post("/{provider_id}/test", response_model=ProviderTestResult)
-def test_provider(
-    provider_id: int, db: Annotated[Session, Depends(get_db)]
-) -> ProviderTestResult:
+def test_provider(provider_id: int, db: Annotated[Session, Depends(get_db)]) -> ProviderTestResult:
     """Test whether a provider's CLI command is executable on the system."""
     provider = db.query(ProviderConfig).filter(ProviderConfig.id == provider_id).first()
     if not provider:

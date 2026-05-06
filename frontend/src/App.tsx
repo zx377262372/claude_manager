@@ -120,7 +120,7 @@ function App() {
 
         <main key={location.pathname} style={mainStyle} className="page-enter">
           <Routes>
-            <Route path="/" element={<Overview onCheckDiscoveries={fetchDiscoveries} />} />
+            <Route path="/" element={<Overview onCheckDiscoveries={fetchDiscoveries} onOpenDiscoveryScan={() => setShowDiscovery(true)} />} />
             <Route path="/providers" element={<ProviderList />} />
             <Route path="/providers/new" element={<ProviderForm />} />
             <Route path="/providers/:id/edit" element={<ProviderForm />} />

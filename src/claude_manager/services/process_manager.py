@@ -226,7 +226,9 @@ class ProcessManager:
                     process.send_signal(signal.SIGKILL)
                 await process.wait()
 
-            self._emit_log(instance_id, "info", f"Process stopped (exit code: {process.returncode})")
+            self._emit_log(
+                instance_id, "info", f"Process stopped (exit code: {process.returncode})"
+            )
 
         except ProcessLookupError:
             self._emit_log(instance_id, "warn", "Process already exited")
@@ -276,9 +278,7 @@ class ProcessManager:
         except Exception:
             pass
 
-    async def _monitor_exit(
-        self, instance_id: int, process: asyncio.subprocess.Process
-    ) -> None:
+    async def _monitor_exit(self, instance_id: int, process: asyncio.subprocess.Process) -> None:
         """Wait for a process to exit and update its status."""
         try:
             await process.wait()

@@ -53,9 +53,7 @@ def list_instances(
 
 
 @router.get("/{instance_id}", response_model=InstanceResponse)
-def get_instance(
-    instance_id: int, db: Annotated[Session, Depends(get_db)]
-) -> InstanceResponse:
+def get_instance(instance_id: int, db: Annotated[Session, Depends(get_db)]) -> InstanceResponse:
     """Get a single instance by ID."""
     instance = db.query(ProviderInstance).filter(ProviderInstance.id == instance_id).first()
     if not instance:

@@ -8,6 +8,7 @@ from .config import settings
 
 class Base(DeclarativeBase):
     """Base class for all ORM models."""
+
     pass
 
 
@@ -42,4 +43,5 @@ def get_db():
 def init_db() -> None:
     """Create all tables. Call once at application startup."""
     from .models import discovery, instance, provider  # noqa: F401 — register models
+
     Base.metadata.create_all(bind=engine)

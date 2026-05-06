@@ -243,11 +243,7 @@ def _build_custom_scan_candidates(directory: str) -> list[dict[str, Any]]:
         if env.get("GOOGLE_API_KEY") or env.get("GEMINI_API_KEY"):
             cli_command = "gemini"
 
-        model = (
-            env.get("ANTHROPIC_MODEL")
-            or env.get("OPENAI_MODEL")
-            or env.get("GOOGLE_MODEL")
-        )
+        model = env.get("ANTHROPIC_MODEL") or env.get("OPENAI_MODEL") or env.get("GOOGLE_MODEL")
         api_key = (
             env.get("ANTHROPIC_API_KEY")
             or env.get("ANTHROPIC_AUTH_TOKEN")
@@ -283,7 +279,9 @@ def _build_custom_scan_candidates(directory: str) -> list[dict[str, Any]]:
                 env = settings_config.get("env") or {}
                 app_type = row["app_type"]
                 cli_command = app_type
-                model = env.get("ANTHROPIC_MODEL") or env.get("OPENAI_MODEL") or env.get("GOOGLE_MODEL")
+                model = (
+                    env.get("ANTHROPIC_MODEL") or env.get("OPENAI_MODEL") or env.get("GOOGLE_MODEL")
+                )
                 api_key = (
                     env.get("ANTHROPIC_API_KEY")
                     or env.get("ANTHROPIC_AUTH_TOKEN")
@@ -432,11 +430,11 @@ def scan_claude_configs(db: Session) -> list[DiscoveredConfig]:
     return newly_pending
 
 
-def import_discovery(db: Session, discovery_id: int, overrides: DiscoveryImportRequest) -> ProviderConfig:
+def import_discovery(
+    db: Session, discovery_id: int, overrides: DiscoveryImportRequest
+) -> ProviderConfig:
     """Import a discovered config as a real ProviderConfig."""
-    discovered = (
-        db.query(DiscoveredConfig).filter(DiscoveredConfig.id == discovery_id).first()
-    )
+    discovered = db.query(DiscoveredConfig).filter(DiscoveredConfig.id == discovery_id).first()
     if discovered is None:
         raise ValueError("Discovery record not found")
 
@@ -451,15 +449,23 @@ def import_discovery(db: Session, discovery_id: int, overrides: DiscoveryImportR
         if overrides.working_directory is not None
         else discovered.proposed_working_directory
     )
-    arguments = overrides.arguments if overrides.arguments is not None else discovered.proposed_arguments
+    arguments = (
+        overrides.arguments if overrides.arguments is not None else discovered.proposed_arguments
+    )
     environment_vars = (
         overrides.environment_vars
         if overrides.environment_vars is not None
         else discovered.proposed_environment_vars
     )
     model = overrides.model if overrides.model is not None else discovered.proposed_model
-    api_key = overrides.api_key if overrides.api_key is not None else (
-        key_manager.decrypt(discovered.proposed_api_key) if discovered.proposed_api_key else None
+    api_key = (
+        overrides.api_key
+        if overrides.api_key is not None
+        else (
+            key_manager.decrypt(discovered.proposed_api_key)
+            if discovered.proposed_api_key
+            else None
+        )
     )
     is_enabled = overrides.is_enabled if overrides.is_enabled is not None else True
 
@@ -486,9 +492,7 @@ def import_discovery(db: Session, discovery_id: int, overrides: DiscoveryImportR
 
 def dismiss_discovery(db: Session, discovery_id: int) -> None:
     """Dismiss a discovered config so it is not re-prompted."""
-    discovered = (
-        db.query(DiscoveredConfig).filter(DiscoveredConfig.id == discovery_id).first()
-    )
+    discovered = db.query(DiscoveredConfig).filter(DiscoveredConfig.id == discovery_id).first()
     if discovered is None:
         raise ValueError("Discovery record not found")
     discovered.status = "dismissed"

@@ -77,9 +77,7 @@ async def websocket_logs(websocket: WebSocket, instance_id: int) -> None:
                 # Instance is no longer tracked — it has stopped
                 db2 = SessionLocal()
                 inst = (
-                    db2.query(ProviderInstance)
-                    .filter(ProviderInstance.id == instance_id)
-                    .first()
+                    db2.query(ProviderInstance).filter(ProviderInstance.id == instance_id).first()
                 )
                 if inst:
                     await websocket.send_json(

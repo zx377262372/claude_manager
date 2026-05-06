@@ -5,9 +5,10 @@ import type { Provider, Instance } from '../api/types';
 
 interface OverviewProps {
   onCheckDiscoveries?: () => void;
+  onOpenDiscoveryScan?: () => void;
 }
 
-export default function Overview({ onCheckDiscoveries }: OverviewProps) {
+export default function Overview({ onCheckDiscoveries, onOpenDiscoveryScan }: OverviewProps) {
   const [providers, setProviders] = useState<Provider[]>([]);
   const [instances, setInstances] = useState<Instance[]>([]);
   const navigate = useNavigate();
@@ -31,12 +32,20 @@ export default function Overview({ onCheckDiscoveries }: OverviewProps) {
         <StatCard label="异常" value={errorCount} accent="red" icon="E" />
       </div>
 
-      {onCheckDiscoveries && (
-        <div style={{ marginBottom: 24 }}>
-          <button style={scanBtnStyle} onClick={onCheckDiscoveries}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14 }}>↻</span>
-            扫描新配置
-          </button>
+      {(onCheckDiscoveries || onOpenDiscoveryScan) && (
+        <div style={{ marginBottom: 24, display: 'flex', gap: 12 }}>
+          {onCheckDiscoveries && (
+            <button style={scanBtnStyle} onClick={onCheckDiscoveries}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14 }}>↻</span>
+              扫描新配置
+            </button>
+          )}
+          {onOpenDiscoveryScan && (
+            <button style={scanBtnStyle} onClick={onOpenDiscoveryScan}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14 }}>📂</span>
+              扫描指定目录
+            </button>
+          )}
         </div>
       )}
 
